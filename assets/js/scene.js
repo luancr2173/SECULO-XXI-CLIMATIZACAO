@@ -282,6 +282,11 @@ export function initScene() {
 
     for (const sec of sections) {
       const r = sec.getBoundingClientRect();
+      if (r.top <= midY && r.bottom >= midY) {
+        bestSec = sec;
+        bestDist = -1;
+        break;
+      }
       const center = r.top + r.height * 0.5;
       const dist = Math.abs(center - midY);
       if (dist < bestDist) {

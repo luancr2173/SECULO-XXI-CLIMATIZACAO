@@ -197,7 +197,7 @@ function initChrome() {
   const syncActiveSection = () => {
     let active = sections[0]?.id;
     for (const section of sections) {
-      if (section.getBoundingClientRect().top <= Math.min(window.innerHeight * 0.35, 180)) {
+      if (section.getBoundingClientRect().top <= Math.min(window.innerHeight * 0.45, 320)) {
         active = section.id;
       }
     }

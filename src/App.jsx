@@ -177,7 +177,7 @@ export default function App() {
               </div>
             </div>
           </section>
-          <section className="sec" id="servicos" data-kb="-3.2, -0.2, -1.5, 0.18, 0.65, -0.05, 0.56">
+          <section className="sec" id="servicos" data-kb="-7, -0.2, -1.5, 0.18, 0.65, -0.05, 0.56">
             <div className="wrap">
               <div className="head">
                 <div>

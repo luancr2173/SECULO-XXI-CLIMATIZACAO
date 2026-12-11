@@ -1048,8 +1048,9 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.36;
-  transition: transform 0.65s ease, opacity 0.35s ease;
+  opacity: 0.32;
+  filter: saturate(0.62) contrast(1.05);
+  transition: transform 0.65s ease, opacity 0.35s ease, filter 0.35s ease;
   z-index: 0;
 }
 
@@ -1057,7 +1058,7 @@ button {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(8, 14, 22, 0.35) 0%, rgba(8, 14, 22, 0.92) 100%);
+  background: linear-gradient(to top, rgba(11, 29, 38, 0.96) 0%, rgba(11, 29, 38, 0.58) 48%, rgba(11, 29, 38, 0.16) 100%);
   z-index: 1;
 }
 
@@ -1068,7 +1069,8 @@ button {
 
 .bento-card:hover img.bg {
   transform: scale(1.06);
-  opacity: 0.48;
+  opacity: 0.4;
+  filter: saturate(0.72) contrast(1.05);
 }
 
 .bento-top,
@@ -1108,7 +1110,7 @@ button {
 .bento-card:hover .bento-arrow {
   background: var(--accent);
   border-color: var(--accent);
-  transform: rotate(-45deg);
+  transform: translateX(3px);
 }
 
 .bento-bot h3 {
@@ -2304,10 +2306,6 @@ details.faq {
 
 .service-process-head {
   margin-top: 76px;
-}
-
-.bento-card::after {
-  background: linear-gradient(180deg, rgba(9, 37, 49, 0.22), rgba(9, 37, 49, 0.94));
 }
 
 .promo {
