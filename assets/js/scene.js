@@ -80,9 +80,11 @@ export function initScene() {
   const canvas = document.getElementById('gl');
   const stage = document.querySelector('.hero-stage');
   const hitbox = document.querySelector('.gl-hitbox');
+  const isMobile = window.innerWidth <= 900;
 
   if (!canvas || !webglAvailable()) {
     stage?.classList.add('no-webgl');
+    stage?.classList.remove('is-loading');
     return null;
   }
 
@@ -91,26 +93,31 @@ export function initScene() {
     renderer = new THREE.WebGLRenderer({
       canvas,
       alpha: true,
-      antialias: true,
-      powerPreference: 'high-performance',
+      antialias: !isMobile,
+      powerPreference: isMobile ? 'low-power' : 'high-performance',
     });
   } catch {
     stage?.classList.add('no-webgl');
+    stage?.classList.remove('is-loading');
     return null;
   }
 
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 2));
   renderer.setSize(window.innerWidth, window.innerHeight, false);
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 100);
   camera.position.set(0, 0.15, 7.6);
 
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environment = envTex;
+  if (!isMobile) {
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
+  } else {
+    scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+  }
 
   // Key, fill, and cool rim lighting
   const keyLight = new THREE.DirectionalLight(0xffffff, 1.45);
@@ -228,7 +235,7 @@ export function initScene() {
 
   // Airflow cool mist particles
   const maxParticles = 96;
-  let activeParticleCount = maxParticles;
+  let activeParticleCount = isMobile ? 36 : maxParticles;
   const pPositions = new Float32Array(maxParticles * 3);
   const pVelocities = [];
 
@@ -253,6 +260,7 @@ export function initScene() {
 
   const pGeom = new THREE.BufferGeometry();
   pGeom.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+  pGeom.setDrawRange(0, activeParticleCount);
   const pMat = new THREE.PointsMaterial({
     size: 0.14,
     map: createParticleTexture(),
@@ -295,12 +303,21 @@ export function initScene() {
       }
     }
 
+    if (isMobile && bestSec.id !== 'inicio') {
+      rig.visible = false;
+      return;
+    }
+
+    const wasHidden = !rig.visible;
     const raw = (isMobile && bestSec.dataset.kbm) ? bestSec.dataset.kbm : bestSec.dataset.kb;
     target = parsePose(raw) || defaultPose;
+    if (isMobile && wasHidden) Object.assign(cur, target);
+    rig.visible = true;
   }
 
   // Pointer drag + click interaction
   let dragging = false;
+  let touchDragCandidate = false;
   let dragStartX = 0;
   let dragStartY = 0;
   let rotOffsetY = 0;
@@ -310,13 +327,30 @@ export function initScene() {
 
   if (hitbox) {
     hitbox.addEventListener('pointerdown', (e) => {
-      dragging = true;
+      if (e.pointerType !== 'touch' && e.button !== 0) return;
       dragStartX = e.clientX;
       dragStartY = e.clientY;
+      if (e.pointerType === 'touch') {
+        touchDragCandidate = true;
+        return;
+      }
+      dragging = true;
       hitbox.setPointerCapture?.(e.pointerId);
     });
 
     window.addEventListener('pointermove', (e) => {
+      if (touchDragCandidate) {
+        const dx = e.clientX - dragStartX;
+        const dy = e.clientY - dragStartY;
+        if (Math.abs(dy) > 8 && Math.abs(dy) >= Math.abs(dx)) {
+          touchDragCandidate = false;
+          return;
+        }
+        if (Math.abs(dx) < 8) return;
+        dragging = true;
+        touchDragCandidate = false;
+        hitbox.setPointerCapture?.(e.pointerId);
+      }
       if (!dragging) return;
       const dx = e.clientX - dragStartX;
       const dy = e.clientY - dragStartY;
@@ -328,10 +362,12 @@ export function initScene() {
       rotOffsetX = THREE.MathUtils.clamp(rotOffsetX + velX, -0.5, 0.5);
     });
 
-    window.addEventListener('pointerup', () => {
-      if (!dragging) return;
+    const endDrag = () => {
       dragging = false;
-    });
+      touchDragCandidate = false;
+    };
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
   }
 
   // Resize handling
@@ -420,6 +456,7 @@ export function initScene() {
     }
 
     renderer.render(scene, camera);
+    stage?.classList.remove('is-loading');
 
     if (animateEnabled) {
       rafId = requestAnimationFrame(renderFrame);
@@ -445,6 +482,7 @@ export function initScene() {
   });
 
   updateTargetPose();
+  Object.assign(cur, target);
   start();
 
   return {

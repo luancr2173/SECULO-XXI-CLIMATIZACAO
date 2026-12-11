@@ -96,7 +96,7 @@ export default function App() {
                 </div>
               </div>
               <div className="hero-visual">
-                <div className="hero-stage">
+                <div className="hero-stage is-loading">
                   <div className="gl-hitbox" title="Arraste para girar o aparelho" />
                   <svg className="fallback" viewBox="0 0 380 140" fill="none" aria-label="Ilustração de evaporadora Split Inverter">
                     <rect x={14} y={14} width={352} height={92} rx={20} fill="#F4F7FB" />
@@ -136,7 +136,7 @@ export default function App() {
               <span>Residencial &amp; Comercial</span><span className="sep">·</span>
             </div>
           </div>
-          <section className="sec" data-kb="3.2, 0.2, -1.2, 0.12, -0.85, 0.05, 0.58" data-kbm="0, 2.0, -2.8, 0.15, 0, 0, 0.42">
+          <section className="sec" data-kb="3.2, 0.2, -1.2, 0.12, -0.85, 0.05, 0.58">
             <div className="wrap">
               <div className="head">
                 <div>

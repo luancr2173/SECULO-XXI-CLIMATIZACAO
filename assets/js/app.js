@@ -392,6 +392,18 @@ function initCoverageMap() {
   });
 }
 
+function initMobileContactFloat() {
+  const hero = document.querySelector('.hero');
+  const contact = document.querySelector('.wa-float');
+
+  if (!hero || !contact || !('IntersectionObserver' in window)) return;
+
+  const observer = new IntersectionObserver(([entry]) => {
+    contact.classList.toggle('is-hidden-in-hero', entry.isIntersecting);
+  });
+  observer.observe(hero);
+}
+
 function initImmersiveAtmosphere() {
   const progress = document.createElement('div');
   progress.className = 'scroll-progress';
@@ -487,6 +499,7 @@ function initImmersiveAtmosphere() {
 export function bootstrap() {
   prepareSplits();
   initChrome();
+  initMobileContactFloat();
   initPointerFX();
   initSimulator();
   initCoverageMap();
@@ -503,9 +516,11 @@ export function bootstrap() {
   const ScrollTrigger = window.ScrollTrigger;
   if (gsap && ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
   }
 
   let lenis = null;
+  let lenisTicker = null;
   let gsapCtx = null;
   let stopMarquee = () => {};
 
@@ -530,17 +545,25 @@ export function bootstrap() {
       gsapCtx.revert();
       gsapCtx = null;
     }
+    if (lenisTicker) {
+      gsap?.ticker.remove(lenisTicker);
+      lenisTicker = null;
+    }
     if (lenis) {
       lenis.destroy();
       lenis = null;
     }
+    gsap?.ticker.lagSmoothing(500, 33);
 
     sceneCtrl?.setAnimate(enabled);
     initCounters(enabled);
     stopMarquee = initMarquees(enabled);
 
     if (enabled && gsap) {
-      if (window.Lenis) {
+      const useMobileMotion = window.matchMedia('(max-width: 900px)').matches;
+      const canUseLenis = window.innerWidth > 900
+        && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (window.Lenis && canUseLenis) {
         lenis = new window.Lenis({
           lerp: 0.1,
           prevent: (n) => n.closest?.('[role="dialog"]') != null,
@@ -548,7 +571,8 @@ export function bootstrap() {
         if (ScrollTrigger) {
           lenis.on('scroll', ScrollTrigger.update);
         }
-        gsap.ticker.add((t) => lenis?.raf(t * 1000));
+        lenisTicker = (t) => lenis?.raf(t * 1000);
+        gsap.ticker.add(lenisTicker);
         gsap.ticker.lagSmoothing(0);
       }
 
@@ -595,13 +619,18 @@ export function bootstrap() {
           gsap.from(words, {
             yPercent: 110,
             skewY: 4,
-            duration: 0.95,
+            duration: useMobileMotion ? 0.5 : 0.95,
             ease: 'expo.out',
-            stagger: 0.045,
+            stagger: useMobileMotion ? 0.02 : 0.045,
             clearProps: 'transform',
             scrollTrigger: idx === 0 || !ScrollTrigger
               ? undefined
-              : { trigger: el, start: 'top 88%', once: true },
+              : {
+                  trigger: el,
+                  start: useMobileMotion ? 'top bottom' : 'top 88%',
+                  once: true,
+                  fastScrollEnd: true,
+                },
           });
         });
 
@@ -622,16 +651,17 @@ export function bootstrap() {
         revealGroups.forEach((selector) => {
           gsap.utils.toArray(selector).forEach((el) => {
             gsap.from(el, {
-              y: 34,
+              y: useMobileMotion ? 18 : 34,
               opacity: 0,
-              scale: 0.985,
-              duration: 0.82,
+              scale: useMobileMotion ? 1 : 0.985,
+              duration: useMobileMotion ? 0.48 : 0.82,
               ease: 'power3.out',
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: el,
-                start: 'top 91%',
+                start: useMobileMotion ? 'top bottom' : 'top 91%',
                 once: true,
+                fastScrollEnd: true,
               },
             });
           });
