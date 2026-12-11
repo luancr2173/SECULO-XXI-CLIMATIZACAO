@@ -99,7 +99,7 @@ function initCounters(motionOn) {
 }
 
 /* ==========================================================================
-   Scroll-Reactive Marquees ([data-marquee])
+   Animated Marquees ([data-marquee])
    ========================================================================== */
 function initMarquees(motionOn) {
   const tracks = [...document.querySelectorAll('[data-marquee]')];
@@ -111,6 +111,7 @@ function initMarquees(motionOn) {
       track.dataset.cloned = '1';
     }
     track.style.transform = '';
+    track.style.animationDuration = '';
     track.style.animationPlayState = motionOn ? 'running' : 'paused';
     track.style.animationDirection = track.dataset.dir === 'right' ? 'reverse' : 'normal';
   });
@@ -123,33 +124,7 @@ function initMarquees(motionOn) {
     return () => {};
   }
 
-  let lastY = window.scrollY;
-  let boostReset;
-
-  const onScroll = () => {
-    const sy = window.scrollY;
-    const speedBoost = Math.min(Math.abs(sy - lastY), 60);
-    lastY = sy;
-
-    tracks.forEach((track) => {
-      const duration = Math.max(7, 18 - speedBoost * 0.14);
-      track.style.animationDuration = `${duration}s`;
-    });
-
-    clearTimeout(boostReset);
-    boostReset = setTimeout(() => {
-      tracks.forEach((track) => {
-        track.style.animationDuration = '18s';
-      });
-    }, 180);
-  };
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  return () => {
-    clearTimeout(boostReset);
-    window.removeEventListener('scroll', onScroll);
-  };
+  return () => {};
 }
 
 /* ==========================================================================

@@ -280,6 +280,7 @@ button {
 .brand-mark {
   width: 38px;
   height: 38px;
+  object-fit: contain;
   flex-shrink: 0;
 }
 
@@ -769,8 +770,8 @@ button {
 
 .hero-badge-human {
   position: absolute;
-  top: 16px;
-  left: 0;
+  top: 130px;
+  left: 18%;
   z-index: 6;
   display: inline-flex;
   align-items: center;
@@ -822,6 +823,10 @@ button {
     display: flex;
     align-items: flex-end;
     justify-content: center;
+  }
+  .hero-badge-human {
+    top: 0;
+    left: calc(50% - 96px);
   }
   .gl-hitbox {
     height: 220px;
@@ -1023,7 +1028,7 @@ button {
    ========================================================================== */
 .bento {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-auto-rows: minmax(210px, auto);
   gap: 18px;
 }
@@ -1132,10 +1137,6 @@ button {
   min-height: 438px;
 }
 
-.bento-card.span-2x1 {
-  grid-column: span 2;
-}
-
 @media (max-width: 960px) {
   .bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1147,12 +1148,17 @@ button {
   }
 }
 
+@media (min-width: 601px) and (max-width: 960px) {
+  .bento-card:last-child {
+    grid-column: span 2;
+  }
+}
+
 @media (max-width: 600px) {
   .bento {
     grid-template-columns: 1fr;
   }
-  .bento-card.span-2x2,
-  .bento-card.span-2x1 {
+  .bento-card.span-2x2 {
     grid-column: span 1;
   }
 }
@@ -1348,9 +1354,21 @@ button {
   margin-bottom: 28px;
 }
 
+.gal-carousel {
+  position: relative;
+}
+
 .gal-nav {
+  position: absolute;
+  top: 50%;
+  left: -22px;
+  right: -22px;
+  z-index: 3;
   display: flex;
-  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  pointer-events: none;
 }
 
 .gal-btn {
@@ -1362,6 +1380,7 @@ button {
   color: var(--ink);
   display: grid;
   place-items: center;
+  pointer-events: auto;
   cursor: pointer;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
   transition: border-color 0.25s, background-color 0.25s, opacity 0.25s, transform 0.25s;
@@ -1407,6 +1426,10 @@ button {
   object-fit: cover;
 }
 
+.gal-item .gallery-image-focus {
+  object-position: center 18%;
+}
+
 .gal-cap {
   padding: 20px 22px;
 }
@@ -1426,6 +1449,12 @@ button {
 }
 
 @media (max-width: 880px) {
+  .gal-nav {
+    left: 0;
+    right: 0;
+    padding-inline: 8px;
+  }
+
   .gal-item {
     flex-basis: min(420px, 84vw);
   }
@@ -1832,7 +1861,7 @@ details.faq .faq-body {
 .wa-float {
   position: fixed;
   right: 24px;
-  bottom: calc(24px + env(safe-area-inset-bottom));
+  bottom: calc(76px + env(safe-area-inset-bottom));
   z-index: 450;
   width: 60px;
   height: 60px;
@@ -1853,7 +1882,7 @@ details.faq .faq-body {
 @media (max-width: 600px) {
   .wa-float {
     right: 12px;
-    bottom: calc(12px + env(safe-area-inset-bottom));
+    bottom: calc(68px + env(safe-area-inset-bottom));
     width: 52px;
     height: 52px;
   }
@@ -1873,6 +1902,16 @@ details.faq .faq-body {
   gap: 32px;
   padding-bottom: 40px;
   border-bottom: 1px solid var(--line);
+}
+
+.brand-footer {
+  width: 154px;
+  margin-bottom: 14px;
+}
+
+.brand-full {
+  width: 100%;
+  height: auto;
 }
 
 .footer-col h4 {
@@ -2103,11 +2142,7 @@ body::before {
 /* Referência visual: climatização em azul-petróleo, turquesa e verde. */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 96px;
-}
-
-main section[id] {
-  scroll-margin-top: 96px;
+  scroll-padding-top: 76px;
 }
 
 .bg-ambient {
@@ -2231,9 +2266,20 @@ main section[id] {
 .hero-scene-caption {
   width: 100%;
   margin: 4px 0 0;
-  color: var(--mute);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: rgba(232, 241, 245, 0.82);
   font-size: 13px;
-  text-align: center;
+  font-weight: 500;
+}
+
+.hero-scene-caption svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  color: var(--accent-bright);
 }
 
 .hero-visual {
@@ -2252,7 +2298,29 @@ main section[id] {
   box-shadow: none;
 }
 
+.strip::before,
+.strip::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  z-index: 2;
+  width: clamp(32px, 6vw, 84px);
+  pointer-events: none;
+}
+
+.strip::before {
+  left: 0;
+  background: linear-gradient(90deg, rgba(16, 57, 74, 0.98), rgba(16, 57, 74, 0));
+}
+
+.strip::after {
+  right: 0;
+  background: linear-gradient(270deg, rgba(16, 57, 74, 0.98), rgba(16, 57, 74, 0));
+}
+
 .strip-track {
+  position: relative;
+  z-index: 1;
   font-size: clamp(14px, 1.5vw, 18px);
 }
 

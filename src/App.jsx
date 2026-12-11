@@ -23,10 +23,7 @@ export default function App() {
         <header className="top">
           <div className="top-inner">
             <a className="brand" href="#inicio">
-              <svg className="brand-mark" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-                <path d="M22 6v32M8.14 14l27.72 16M8.14 30l27.72-16" stroke="#70DED4" strokeWidth="2.6" strokeLinecap="round" />
-                <path d="m18 10 4-4 4 4M18 34l4 4 4-4M13.5 13 8 14l1.5 5.5M30.5 31 36 30l-1.5-5.5M13.5 31 8 30l1.5-5.5M30.5 13 36 14l-1.5 5.5" stroke="#70DED4" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+              <img className="brand-mark" src={images['icone-branco.svg']} alt="" aria-hidden="true" />
               <span className="brand-text">
                 <span className="brand-name">Século XXI</span>
                 <span className="brand-sub">Climatização</span>
@@ -64,7 +61,7 @@ export default function App() {
           </a>
         </div>
         <main id="conteudo">
-          <section className="hero" id="inicio" data-kb="0.6, 0.4, 0, 0.16, -0.42, -0.04, 0.4" data-kbm="0, 1.38, 0, 0.14, -0.25, 0, 0.46">
+          <section className="hero" id="inicio" data-kb="1.6, 0.4, 0, 0.16, -0.42, -0.04, 0.4" data-kbm="0, 1.38, 0, 0.14, -0.25, 0, 0.46">
             <div className="slashes" aria-hidden="true" />
             <div className="wrap hero-grid">
               <div className="hero-copy">
@@ -119,7 +116,14 @@ export default function App() {
                     </div>
                   </div>
                 </div>
-                <p className="hero-scene-caption">Arraste o aparelho para girar</p>
+                <p className="hero-scene-caption">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4.6 8.3A8 8 0 0 1 19 6l1.5 2" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M20.5 4v4h-4M19.4 15.7A8 8 0 0 1 5 18l-1.5-2" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M3.5 20v-4h4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  <span>Arraste o aparelho para girar</span>
+                </p>
               </div>
             </div>
           </section>
@@ -222,7 +226,7 @@ export default function App() {
                     <p>Diagnóstico de falhas, reparos e recarga de gás quando necessária.</p>
                   </div>
                 </a>
-                <a className="bento-card span-2x1" href="https://wa.me/5561995850991?text=Ol%C3%A1!%20Quero%20uma%20proposta%20de%20PMOC%20e%20manuten%C3%A7%C3%A3o%20comercial." target="_blank" rel="noopener" data-reveal>
+                <a className="bento-card" href="https://wa.me/5561995850991?text=Ol%C3%A1!%20Quero%20uma%20proposta%20de%20PMOC%20e%20manuten%C3%A7%C3%A3o%20comercial." target="_blank" rel="noopener" data-reveal>
                   <img className="bg" src={images["manutencao-comercial.webp"]} alt="Equipe técnica em manutenção de climatização comercial" />
                   <div className="bento-top">
                     <span className="bento-num">04 — EMPRESARIAL</span>
@@ -420,47 +424,49 @@ export default function App() {
                   <p className="kicker">Na Prática</p>
                   <h2 style={{fontFamily: 'var(--font-display)', fontSize: 'clamp(28px,3.6vw,44px)', margin: 0}}>Pessoas reais cuidando do seu conforto.</h2>
                 </div>
-                <div className="gal-nav">
+              </div>
+              <div className="gal-carousel">
+                <div className="gal-track">
+                  <article className="gal-item">
+                    <img src={images["instalacao-residencial.webp"]} alt="Técnico instalando ar-condicionado em ambiente residencial" loading="lazy" />
+                    <div className="gal-cap">
+                      <strong>Instalação sem sujeira</strong>
+                      <p>Forração completa do piso e móveis antes de qualquer perfuração.</p>
+                    </div>
+                  </article>
+                  <article className="gal-item">
+                    <img className="gallery-image-focus" src={images["higienizacao-split.webp"]} alt="Técnico higienizando ar-condicionado com bolsa coletora" loading="lazy" />
+                    <div className="gal-cap">
+                      <strong>Higienização com bolsa coletora</strong>
+                      <p>Água e resíduos drenados direto para o reservatório, sem respingos na parede.</p>
+                    </div>
+                  </article>
+                  <article className="gal-item">
+                    <img src={images["manutencao-comercial.webp"]} alt="Dois técnicos trabalhando juntos na manutenção de equipamento comercial" loading="lazy" />
+                    <div className="gal-cap">
+                      <strong>Trabalho em equipe</strong>
+                      <p>Profissionais atuando juntos para cuidar de sistemas de climatização comercial.</p>
+                    </div>
+                  </article>
+                  <article className="gal-item">
+                    <img src={images["diagnostico-tecnico.webp"]} alt="Técnico verificando a unidade externa com instrumentos de medição" loading="lazy" />
+                    <div className="gal-cap">
+                      <strong>Testes com instrumentos digitais</strong>
+                      <p>Pressão, superaquecimento e estanqueidade conferidos ponto a ponto.</p>
+                    </div>
+                  </article>
+                  <article className="gal-item">
+                    <img src={images["instalacao-nivelamento.webp"]} alt="Técnico nivelando a unidade interna durante a instalação" loading="lazy" />
+                    <div className="gal-cap">
+                      <strong>Instalação nivelada com precisão</strong>
+                      <p>Conferimos o alinhamento do aparelho e o acabamento antes de concluir o serviço.</p>
+                    </div>
+                  </article>
+                </div>
+                <div className="gal-nav" role="group" aria-label="Navegação da galeria">
                   <button className="gal-btn" type="button" data-gal-prev aria-label="Foto anterior">←</button>
                   <button className="gal-btn" type="button" data-gal-next aria-label="Próxima foto">→</button>
                 </div>
-              </div>
-              <div className="gal-track">
-                <article className="gal-item">
-                  <img src={images["instalacao-residencial.webp"]} alt="Técnico instalando ar-condicionado em ambiente residencial" loading="lazy" />
-                  <div className="gal-cap">
-                    <strong>Instalação sem sujeira</strong>
-                    <p>Forração completa do piso e móveis antes de qualquer perfuração.</p>
-                  </div>
-                </article>
-                <article className="gal-item">
-                  <img src={images["higienizacao-split.webp"]} alt="Técnico higienizando ar-condicionado com bolsa coletora" loading="lazy" />
-                  <div className="gal-cap">
-                    <strong>Higienização com bolsa coletora</strong>
-                    <p>Água e resíduos drenados direto para o reservatório, sem respingos na parede.</p>
-                  </div>
-                </article>
-                <article className="gal-item">
-                  <img src={images["manutencao-comercial.webp"]} alt="Dois técnicos trabalhando juntos na manutenção de equipamento comercial" loading="lazy" />
-                  <div className="gal-cap">
-                    <strong>Trabalho em equipe</strong>
-                    <p>Profissionais atuando juntos para cuidar de sistemas de climatização comercial.</p>
-                  </div>
-                </article>
-                <article className="gal-item">
-                  <img src={images["diagnostico-tecnico.webp"]} alt="Técnico verificando a unidade externa com instrumentos de medição" loading="lazy" />
-                  <div className="gal-cap">
-                    <strong>Testes com instrumentos digitais</strong>
-                    <p>Pressão, superaquecimento e estanqueidade conferidos ponto a ponto.</p>
-                  </div>
-                </article>
-                <article className="gal-item">
-                  <img src={images["instalacao-nivelamento.webp"]} alt="Técnico nivelando a unidade interna durante a instalação" loading="lazy" />
-                  <div className="gal-cap">
-                    <strong>Instalação nivelada com precisão</strong>
-                    <p>Conferimos o alinhamento do aparelho e o acabamento antes de concluir o serviço.</p>
-                  </div>
-                </article>
               </div>
             </div>
           </section>
@@ -545,7 +551,7 @@ export default function App() {
               </div>
             </div>
           </section>
-          <section className="sec" id="sobre" data-kb="3.1, -0.1, -1.4, 0.1, -0.6, 0, 0.55">
+          <section className="sec" id="sobre" data-kb="4.4, -0.1, -1.4, 0.1, -0.6, 0, 0.5">
             <div className="wrap split">
               <div className="split-media">
                 <span className="tag">Gente cuidando de gente</span>
@@ -603,11 +609,8 @@ export default function App() {
           <div className="wrap">
             <div className="footer-grid">
               <div className="footer-col">
-                <a className="brand" href="#inicio" style={{marginBottom: 14}}>
-                  <span className="brand-text">
-                    <span className="brand-name">Século XXI</span>
-                    <span className="brand-sub">Climatização</span>
-                  </span>
+                <a className="brand brand-footer" href="#inicio">
+                  <img className="brand-full" src={images['logo-completa-branca.svg']} alt="Século XXI Climatização" />
                 </a>
                 <p style={{color: 'var(--mute)', fontSize: 14, margin: 0, maxWidth: '34ch'}}>
                   Montagem, instalação, higienização e manutenção de ar-condicionado com foco em conforto humano, limpeza e segurança técnica.
