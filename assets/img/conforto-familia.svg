@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 550" fill="none">
+  <rect width="800" height="550" fill="#121E30"/>
+  <circle cx="180" cy="180" r="220" fill="#F59E0B" opacity="0.08"/>
+  <circle cx="620" cy="140" r="200" fill="#38BDF8" opacity="0.09"/>
+  <rect y="430" width="800" height="120" fill="#17253B"/>
+  <!-- Quiet Split AC on wall -->
+  <rect x="275" y="64" width="250" height="64" rx="14" fill="#F8FAFC"/>
+  <rect x="292" y="112" width="216" height="5" rx="2.5" fill="#94A3B8"/>
+  <path d="M325 144 Q355 162 345 186" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M400 144 Q430 162 420 186" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M475 144 Q505 162 495 186" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+  <!-- Cozy Sofa -->
+  <rect x="170" y="295" width="460" height="145" rx="24" fill="#23344F"/>
+  <rect x="195" y="340" width="410" height="90" rx="16" fill="#2B4061"/>
+  <!-- Warm Floor Lamp -->
+  <line x1="105" y1="220" x2="105" y2="435" stroke="#94A3B8" stroke-width="5"/>
+  <polygon points="75,220 135,220 120,168 90,168" fill="#F59E0B" opacity="0.85"/>
+  <!-- Family Relaxing -->
+  <!-- Parent 1 -->
+  <g transform="translate(230, 215)">
+    <path d="M24 58 C24 44 40 38 56 38 C72 38 88 44 88 58 L84 128 L28 128 Z" fill="#0EA5E9"/>
+    <circle cx="56" cy="20" r="18" fill="#DDA684"/>
+    <path d="M38 16 C38 2 74 2 74 16Z" fill="#1E293B"/>
+    <path d="M50 26 Q56 32 62 26" stroke="#7C2D12" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <!-- Child -->
+  <g transform="translate(345, 245)">
+    <path d="M22 48 C22 36 36 32 48 32 C60 32 74 36 74 48 L70 100 L26 100 Z" fill="#F59E0B"/>
+    <circle cx="48" cy="18" r="15" fill="#D59A76"/>
+    <path d="M33 15 C33 4 63 4 63 15Z" fill="#0F172A"/>
+    <path d="M43 23 Q48 28 53 23" stroke="#7C2D12" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <!-- Parent 2 -->
+  <g transform="translate(455, 218)">
+    <path d="M24 58 C24 44 40 38 56 38 C72 38 88 44 88 58 L84 128 L28 128 Z" fill="#E2E8F0"/>
+    <circle cx="56" cy="20" r="18" fill="#C68863"/>
+    <path d="M35 22 C35 0 77 0 77 22 L80 44 L69 44 L69 18 L43 18 L43 44 L32 44 Z" fill="#1E1B18"/>
+    <path d="M50 26 Q56 32 62 26" stroke="#5C2810" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

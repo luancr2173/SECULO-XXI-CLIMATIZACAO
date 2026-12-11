@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0C192C"/>
+      <stop offset="0.7" stop-color="#1E3A5F"/>
+      <stop offset="1" stop-color="#F59E0B" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <!-- Terrace floor & parapet -->
+  <rect y="430" width="800" height="170" fill="#162133"/>
+  <rect y="365" width="800" height="65" fill="#1E2C42"/>
+  <line x1="0" y1="365" x2="800" y2="365" stroke="rgba(255,255,255,0.12)" stroke-width="3"/>
+  <!-- Outdoor Condenser Unit -->
+  <rect x="430" y="210" width="275" height="220" rx="16" fill="#E2E8F0"/>
+  <rect x="452" y="232" width="154" height="154" rx="77" fill="#0F172A" stroke="#64748B" stroke-width="5"/>
+  <circle cx="529" cy="309" r="22" fill="#334155"/>
+  <path d="M529 248 L544 309 L514 309 Z" fill="#475569"/>
+  <path d="M529 370 L544 309 L514 309 Z" fill="#475569"/>
+  <path d="M468 309 L529 294 L529 324 Z" fill="#475569"/>
+  <path d="M590 309 L529 294 L529 324 Z" fill="#475569"/>
+  <!-- Copper insulated lines & Manifold -->
+  <path d="M430 355 L345 355 L345 430" stroke="#F8FAFC" stroke-width="14" stroke-linecap="round"/>
+  <path d="M430 330 L325 330" stroke="#D97706" stroke-width="6" stroke-linecap="round"/>
+  <!-- Digital Manifold Gauge -->
+  <rect x="278" y="245" width="76" height="54" rx="10" fill="#080E16" stroke="#38BDF8" stroke-width="3"/>
+  <circle cx="300" cy="272" r="13" fill="#0EA5E9" fill-opacity="0.25" stroke="#38BDF8" stroke-width="2"/>
+  <circle cx="332" cy="272" r="13" fill="#F59E0B" fill-opacity="0.25" stroke="#F59E0B" stroke-width="2"/>
+  <path d="M300 299 C300 328 380 340 430 335" stroke="#38BDF8" stroke-width="3.5" fill="none"/>
+  <path d="M332 299 C332 320 390 325 430 320" stroke="#F59E0B" stroke-width="3.5" fill="none"/>
+  <!-- Technician checking pressure -->
+  <g transform="translate(155, 175)">
+    <rect x="42" y="138" width="20" height="125" rx="8" fill="#1E293B"/>
+    <rect x="68" y="138" width="20" height="125" rx="8" fill="#1E293B"/>
+    <path d="M32 62 C32 48 48 42 65 42 C82 42 98 48 98 62 L92 142 L38 142 Z" fill="#0C4A6E"/>
+    <path d="M94 72 L134 86" stroke="#0C4A6E" stroke-width="15" stroke-linecap="round"/>
+    <circle cx="136" cy="87" r="7" fill="#C68863"/>
+    <circle cx="65" cy="20" r="19" fill="#C68863"/>
+    <path d="M44 16 C44 2 86 2 86 16Z" fill="#0F172A"/>
+    <path d="M58 27 Q65 32 72 27" stroke="#5C2810" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>
