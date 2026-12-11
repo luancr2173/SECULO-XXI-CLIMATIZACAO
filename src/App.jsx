@@ -428,10 +428,10 @@ export default function App() {
               <div className="gal-carousel">
                 <div className="gal-track">
                   <article className="gal-item">
-                    <img src={images["instalacao-residencial.webp"]} alt="Técnico instalando ar-condicionado em ambiente residencial" loading="lazy" />
+                    <img className="gallery-image-protection" src={images["instalacao-nivelamento.webp"]} alt="Técnico instalando ar-condicionado com manta de proteção no piso" loading="lazy" />
                     <div className="gal-cap">
-                      <strong>Instalação sem sujeira</strong>
-                      <p>Forração completa do piso e móveis antes de qualquer perfuração.</p>
+                      <strong>Instalação com proteção</strong>
+                      <p>Piso protegido e área de trabalho preparada antes da instalação.</p>
                     </div>
                   </article>
                   <article className="gal-item">
@@ -456,7 +456,7 @@ export default function App() {
                     </div>
                   </article>
                   <article className="gal-item">
-                    <img src={images["instalacao-nivelamento.webp"]} alt="Técnico nivelando a unidade interna durante a instalação" loading="lazy" />
+                    <img src={images["instalacao-residencial.webp"]} alt="Técnico posicionando a unidade interna durante a instalação residencial" loading="lazy" />
                     <div className="gal-cap">
                       <strong>Instalação nivelada com precisão</strong>
                       <p>Conferimos o alinhamento do aparelho e o acabamento antes de concluir o serviço.</p>
@@ -465,7 +465,19 @@ export default function App() {
                 </div>
                 <div className="gal-nav" role="group" aria-label="Navegação da galeria">
                   <button className="gal-btn" type="button" data-gal-prev aria-label="Foto anterior">←</button>
+                  <div className="gal-dots" role="group" aria-label="Escolher diferencial">
+                    <button className="gal-dot" type="button" data-gal-dot aria-label="Diferencial 1 de 5: Instalação com proteção" aria-pressed="true"></button>
+                    <button className="gal-dot" type="button" data-gal-dot aria-label="Diferencial 2 de 5: Higienização com bolsa coletora" aria-pressed="false"></button>
+                    <button className="gal-dot" type="button" data-gal-dot aria-label="Diferencial 3 de 5: Trabalho em equipe" aria-pressed="false"></button>
+                    <button className="gal-dot" type="button" data-gal-dot aria-label="Diferencial 4 de 5: Testes com instrumentos digitais" aria-pressed="false"></button>
+                    <button className="gal-dot" type="button" data-gal-dot aria-label="Diferencial 5 de 5: Instalação nivelada com precisão" aria-pressed="false"></button>
+                  </div>
                   <button className="gal-btn" type="button" data-gal-next aria-label="Próxima foto">→</button>
+                </div>
+                <div className="gal-cta-row">
+                  <a className="btn btn-primary shine" href="https://wa.me/5561995850991?text=Ol%C3%A1!%20Quero%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener">
+                    Falar com um técnico
+                  </a>
                 </div>
               </div>
             </div>

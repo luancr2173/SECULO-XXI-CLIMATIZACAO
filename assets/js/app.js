@@ -211,16 +211,34 @@ function initChrome() {
   const prev = document.querySelector('[data-gal-prev]');
   const next = document.querySelector('[data-gal-next]');
   if (track && prev && next) {
+    const items = [...track.querySelectorAll('.gal-item')];
+    const dots = [...document.querySelectorAll('[data-gal-dot]')];
+    let activeIndex = 0;
+    const goToItem = (index) => {
+      const item = items[index];
+      if (!item) return;
+      track.scrollTo({ left: item.offsetLeft - track.offsetLeft, behavior: 'smooth' });
+    };
     const updateBtns = () => {
       prev.disabled = track.scrollLeft <= 10;
       next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 10;
+      const trackLeft = track.getBoundingClientRect().left;
+      activeIndex = items.reduce((closestIndex, item, index) => {
+        const distance = Math.abs(item.getBoundingClientRect().left - trackLeft);
+        const closestDistance = Math.abs(items[closestIndex].getBoundingClientRect().left - trackLeft);
+        return distance < closestDistance ? index : closestIndex;
+      }, 0);
+      dots.forEach((dot, index) => {
+        dot.setAttribute('aria-pressed', String(index === activeIndex));
+      });
     };
     prev.addEventListener('click', () => {
-      track.scrollBy({ left: -Math.min(440, track.clientWidth * 0.85), behavior: 'smooth' });
+      goToItem(Math.max(0, activeIndex - 1));
     });
     next.addEventListener('click', () => {
-      track.scrollBy({ left: Math.min(440, track.clientWidth * 0.85), behavior: 'smooth' });
+      goToItem(Math.min(items.length - 1, activeIndex + 1));
     });
+    dots.forEach((dot, index) => dot.addEventListener('click', () => goToItem(index)));
     track.addEventListener('scroll', updateBtns, { passive: true });
     window.addEventListener('resize', updateBtns);
     updateBtns();
@@ -398,10 +416,15 @@ function initMobileContactFloat() {
 
   if (!hero || !contact || !('IntersectionObserver' in window)) return;
 
-  const observer = new IntersectionObserver(([entry]) => {
-    contact.classList.toggle('is-hidden-in-hero', entry.isIntersecting);
+  const hiddenZones = new Set();
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) hiddenZones.add(entry.target);
+      else hiddenZones.delete(entry.target);
+    });
+    contact.classList.toggle('is-hidden-near-content', hiddenZones.size > 0);
   });
-  observer.observe(hero);
+  [hero, document.querySelector('.gal-carousel')].filter(Boolean).forEach((zone) => observer.observe(zone));
 }
 
 function initImmersiveAtmosphere() {
